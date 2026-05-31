@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberSafe // Твоя цифровая броня</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">🛡️ CyberSafe</div>
+        <div class="nav-links">
+            <a href="#dashboard">S.O.S. Панель</a>
+            <a href="#simulator">Симулятор-Тест</a>
+            <a href="#faq">Частые вопросы</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <h1>Твоя цифровая броня в сети</h1>
+        <p>Интерактивная платформа кибербезопасности для подростков</p>
+    </header>
+
+    <main>
+        <!-- Улучшение 1: Интерактивная Панель быстрых решений (Dashboard) -->
+        <section id="dashboard" class="section">
+            <h2>🚨 Панель быстрых решений (S.O.S.)</h2>
+            <p class="subtitle">Выбери проблему, чтобы мгновенно получить четкий алгоритм действий:</p>
+            
+            <div class="dashboard-grid">
+                <div class="dash-card" onclick="showSosModal('shantaj')">
+                    <div class="dash-icon">💬</div>
+                    <h3>Меня шантажируют / травят</h3>
+                </div>
+                <div class="dash-card" onclick="showSosModal('vzlom')">
+                    <div class="dash-icon">🔓</div>
+                    <h3>Украли аккаунт</h3>
+                </div>
+                <div class="dash-card" onclick="showSosModal('stranger')">
+                    <div class="dash-icon">👤</div>
+                    <h3>Пишет подозрительный незнакомец</h3>
+                </div>
+            </div>
+        </section>
+
+        <!-- Улучшение 2: Тест-симулятор с динамической сменой вопросов -->
+        <section id="simulator" class="section">
+            <h2>🎣 Тест-симулятор: Распознай угрозу</h2>
+            <p class="subtitle">Вопрос <span id="current-question-num">1</span> из 3</p>
+            <div class="sim-container">
+                <div class="sim-screen">
+                    <div id="sim-app-header" class="sim-header">Входящее сообщение</div>
+                    <div class="sim-body">
+                        <p id="sim-sender" class="sender">Отправитель</p>
+                        <p id="sim-text" class="message-text">Текст сообщения</p>
+                    </div>
+                </div>
+                
+                <div class="sim-actions">
+                    <button id="btn-option1" class="btn danger-btn" onclick="submitAnswer(1)">Вариант 1</button>
+                    <button id="btn-option2" class="btn success-btn" onclick="submitAnswer(2)">Вариант 2</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Новая секция: Часто задаваемые вопросы (FAQ) -->
+        <section id="faq" class="section faq-section">
+            <h2>❓ Частые вопросы</h2>
+            <p class="subtitle">Ответы на самые сложные и пугающие ситуации в сети</p>
+            
+            <div class="faq-container">
+                <!-- Вопрос 1 -->
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        Что делать, если кто-то угрожает разослать мои личные фото или переписку?
+                        <span class="faq-arrow">▼</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p><b>Главное правило:</b> Ничего не плати и не отправляй новые фото. Вымогатели никогда не удаляют снимки после первой оплаты — они просто начинают просить еще больше денег.</p>
+                        <p>1. <b>Сделай скриншоты:</b> Сохрани переписку, профиль шантажиста и его угрозы (это доказательства).</p>
+                        <p>2. <b>Заблокируй:</b> Забань этого человека везде. Не пытайся с ним договориться или стыдить его.</p>
+                        <p>3. <b>Позови на помощь:</b> Расскажи родителям или взрослым, которым доверяешь. Шантаж — это уголовное преступление, и полиция умеет с этим работать.</p>
+                        <p class="faq-note">⚠️ Помни: твоей вины здесь нет, ты жертва обмана.</p>
+                    </div>
+                </div>
+
+                <!-- Вопрос 2 -->
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        Мой аккаунт в соцсети/игре взломали и поменяли пароль. Как его вернуть?
+                        <span class="faq-arrow">▼</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Взломщики обычно сразу меняют пароль, чтобы ты не мог войти. Но вернуть контроль можно.</p>
+                        <p>1. <b>Используй кнопку «Забыли пароль?»:</b> Попробуй восстановить доступ через свою почту или номер телефона, которые были привязаны к аккаунту.</p>
+                        <p>2. <b>Напиши в службу поддержки:</b> Найди официальную форму восстановления. Будь готов доказать, что аккаунт твой (потребуются старые пароли, скриншоты покупок в игре или твое фото).</p>
+                        <p>3. <b>Предупреди друзей:</b> Попроси знакомых написать в своих соцсетях, что тебя взломамали, чтобы никто не переводил деньги мошенникам от твоего имени.</p>
+                    </div>
+                </div>
+
+                <!-- Вопрос 3 -->
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        Зачем мне двухфакторная аутентификация (2FA)?
+                        <span class="faq-arrow">▼</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Представь, что твой пароль — это обычный ключ от квартиры. Если ты его потеряешь или его украдут, вор легко зайдет внутрь.</p>
+                        <p><b>Двухфакторная аутентификация (2FA)</b> — это второй замок, код от которого создается заново каждую минуту и приходит только на твой личный телефон.</p>
+                        <p>Даже если хакеры узнают твой самый сложный пароль, они не смогут войти в аккаунт, потому что у них нет твоего телефона, на который приходит этот секретный одноразовый код. Включай её везде, где это возможно.</p>
+                    </div>
+                </div>
+
+                <!-- Вопрос 4 -->
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        Обо мне создали фейковый аккаунт / группу и пишут там гадости. Как это удалить?
+                        <span class="faq-arrow">▼</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Цель таких людей — разозлить тебя и устроить шоу. Самое главное — не пиши туда ничего и не пытайся ругаться в комментариях.</p>
+                        <p>1. <b>Собери доказательства:</b> Сделай скриншоты фейковой страницы и постов.</p>
+                        <p>2. <b>Пожалуйся модераторам:</b> В любой соцсети есть кнопка «Пожаловаться». Выбирай пункты «Выдаёт себя за другого» (самозванство) или «Травля/Оскорбление».</p>
+                        <p>3. <b>Подключи друзей:</b> Попроси 5–10 друзей тоже отправить жалобы на этот аккаунт. Чем больше жалоб, тем быстрее администрация соцсети заблокирует эту группу или страницу.</p>
+                    </div>
+                </div>
+
+                <!-- Вопрос 5 -->
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        Я случайно скачал(а) файл, и теперь компьютер/телефон странно себя ведет. Что делать?
+                        <span class="faq-arrow">▼</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Скорее всего, на устройство попал вирус (вредоносная программа). Она может красть твои пароли или использовать устройство для спама.</p>
+                        <p>1. <b>Выключи интернет:</b> Срочно отключи Wi-Fi и мобильную сеть на устройстве. Без интернета вирус не сможет передать твои пароли и файлы мошенникам.</p>
+                        <p>2. <b>Запусти антивирус:</b> Включи глубокую проверку надежной антивирусной программой.</p>
+                        <p>3. <b>Позови специалистов:</b> Если устройство продолжает зависать, открывать странные окна или греться, нужно попросить родителей помочь переустановить операционную систему или сбросить телефон до заводских настроек.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Модальное окно (Pop-up) -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <div id="modal-body"></div>
+            <button id="modal-next-btn" class="btn success-btn" style="margin-top:20px; display:none;" onclick="nextQuestion()">Следующий вопрос ➡️</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,309 @@
+:root {
+    --bg-dark: #0a0b0d;
+    --bg-card: #14161d;
+    --neon-blue: #00f2fe;
+    --neon-green: #00ff88;
+    --neon-red: #ff4444;
+    --text-main: #e2e8f0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    margin: 0;
+    padding: 0;
+}
+
+/* Навигация */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background-color: var(--bg-card);
+    border-bottom: 1px solid #232733;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--neon-blue);
+}
+
+.nav-links a {
+    color: #a0aec0;
+    text-decoration: none;
+    margin-left: 15px;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--neon-blue);
+}
+
+/* Главный баннер */
+.hero {
+    text-align: center;
+    padding: 60px 20px;
+    background: linear-gradient(180deg, var(--bg-card) 0%, var(--bg-dark) 100%);
+}
+
+.hero h1 {
+    font-size: 32px;
+    margin: 0 0 10px 0;
+}
+
+.section {
+    padding: 40px 20px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.subtitle {
+    color: #a0aec0;
+    margin-top: -5px;
+    margin-bottom: 25px;
+}
+
+/* Dashboard */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.dash-card {
+    background-color: var(--bg-card);
+    border: 1px solid #232733;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.2s ease-in-out;
+}
+
+.dash-card:hover {
+    border-color: var(--neon-blue);
+    transform: scale(1.02);
+}
+
+.dash-icon {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.dash-card h3 {
+    margin: 0;
+    font-size: 16px;
+}
+
+/* Тест-симулятор */
+.sim-container {
+    background-color: var(--bg-card);
+    border: 1px solid #232733;
+    border-radius: 16px;
+    padding: 20px;
+    margin-top: 25px;
+}
+
+.sim-screen {
+    background-color: #182533; 
+    border-radius: 10px;
+    overflow: hidden;
+    text-align: left;
+    margin-bottom: 20px;
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.4);
+}
+
+/* Подсветка разных тем приложений */
+.sim-screen.telegram-theme { background-color: #182533; }
+.sim-screen.telegram-theme .sim-header { background-color: #243447; }
+.sim-screen.discord-theme { background-color: #36393f; }
+.sim-screen.discord-theme .sim-header { background-color: #2f3136; }
+
+.sim-header {
+    padding: 10px 15px;
+    font-size: 14px;
+    font-weight: bold;
+    border-bottom: 1px solid rgba(0,0,0,0.2);
+}
+
+.sim-body {
+    padding: 15px;
+}
+
+.sender {
+    color: #5288c1;
+    font-weight: bold;
+    margin: 0 0 5px 0;
+}
+
+.discord-theme .sender {
+    color: #ffffff;
+}
+
+.message-text {
+    margin: 0;
+}
+
+.fake-link {
+    color: #64b5f6;
+    text-decoration: underline;
+    font-weight: bold;
+}
+
+.sim-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Кнопки */
+.btn {
+    border: none;
+    padding: 14px;
+    font-size: 15px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 100%;
+    transition: 0.2s;
+}
+
+.btn:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+.danger-btn { background-color: var(--neon-red); color: white; }
+.success-btn { background-color: var(--neon-green); color: #0a0b0d; }
+
+/* Pop-up окна */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.modal-content {
+    background-color: var(--bg-card);
+    border: 2px solid var(--neon-blue);
+    border-radius: 16px;
+    padding: 30px;
+    max-width: 500px;
+    width: 100%;
+    position: relative;
+    text-align: left;
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px; right: 20px;
+    font-size: 28px;
+    cursor: pointer;
+    color: #a0aec0;
+}
+
+/* Секция FAQ */
+.faq-section {
+    border-top: 1px solid #232733;
+    margin-top: 40px;
+}
+
+.faq-container {
+    max-width: 650px;
+    margin: 30px auto 0 auto;
+    text-align: left;
+}
+
+.faq-item {
+    background-color: var(--bg-card);
+    border: 1px solid #232733;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.faq-item:hover {
+    border-color: var(--neon-blue);
+}
+
+.faq-question {
+    background: none;
+    border: none;
+    color: var(--text-main);
+    width: 100%;
+    padding: 20px;
+    font-size: 16px;
+    font-weight: bold;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.faq-arrow {
+    font-size: 12px;
+    color: #a0aec0;
+    transition: transform 0.3s ease;
+}
+
+.faq-item.active {
+    border-color: var(--neon-blue);
+    box-shadow: 0 0 10px rgba(0, 242, 254, 0.1);
+}
+
+.faq-item.active .faq-arrow {
+    transform: rotate(180deg);
+    color: var(--neon-blue);
+}
+
+.faq-answer {
+    padding: 0 20px;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out, padding 0.3s ease-out;
+    font-size: 15px;
+    color: #cbd5e0;
+    border-top: 1px solid transparent;
+}
+
+.faq-item.active .faq-answer {
+    padding: 15px 20px 20px 20px;
+    max-height: 500px;
+    border-top: 1px solid #232733;
+}
+
+.faq-note {
+    background-color: rgba(255, 68, 68, 0.1);
+    padding: 10px;
+    border-left: 3px solid var(--neon-red);
+    border-radius: 4px;
+    margin-top: 15px;
+}
+
+@media (min-width: 600px) {
+    .hero h1 { font-size: 42px; }
+    .dashboard-grid { grid-template-columns: repeat(3, 1fr); }
+    .sim-actions { flex-direction: row; }
+}
